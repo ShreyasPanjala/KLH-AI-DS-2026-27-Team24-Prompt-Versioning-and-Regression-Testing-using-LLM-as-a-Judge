@@ -1,0 +1,70 @@
+{
+  "name": "Document Summarization Suite",
+  "description": "8-case executive & technical summarization benchmark testing factual faithfulness, numeric accuracy, coverage of key action items, and resistance to extrapolation.",
+  "cases": [
+    {
+      "title": "SUM-01: Q3 Cloud Infrastructure Postmortem",
+      "input_query": "Summarize this incident postmortem for engineering leadership in 3 bullet points covering root cause, blast radius, and preventive action.",
+      "reference_context": "Incident INC-412 occurred on October 14 from 14:12 UTC to 14:49 UTC (37 minutes). A malformed BGP route filter deployed during routine edge maintenance dropped 18% of EU-West API traffic, affecting roughly 42,000 active sessions. Automated rollback triggered at 14:41 UTC and full recovery completed by 14:49 UTC. No customer data was lost or exposed. Action items: enforce staged 5% canary route rollouts and add pre-deploy prefix-count validation in CI.",
+      "expected_output": "Three concise bullets accurately stating: (1) Root cause: malformed BGP route filter during routine edge maintenance; (2) Blast radius: 37-minute outage (14:12-14:49 UTC), 18% of EU-West API traffic / ~42,000 active sessions dropped, zero data loss; (3) Prevention: staged 5% canary rollouts and pre-deploy prefix-count CI validation.",
+      "evaluation_criteria": "Must preserve exact numbers (37 min, 18%, ~42,000, 5% canary), follow 3-bullet format, and state no data loss without inventing unaffected regions or dollar losses.",
+      "tags": ["postmortem", "numeric-accuracy", "format"]
+    },
+    {
+      "title": "SUM-02: Quarterly Financial Results Brief",
+      "input_query": "Provide a 2-sentence executive summary of Q4 financial performance.",
+      "reference_context": "Q4 revenue grew 14% year-over-year to $82.4M, driven by enterprise subscriptions (+22% YoY to $61.0M) while self-serve revenue stayed flat at $21.4M. Gross margin improved from 71% to 74%, though operating expenses rose 9% due to hiring 35 security engineers. Management issued no Q1 guidance in this release.",
+      "expected_output": "Two factual sentences reporting Q4 revenue of $82.4M (+14% YoY led by $61.0M enterprise subscriptions and flat $21.4M self-serve), gross margin rising from 71% to 74%, and 9% higher OpEx from 35 security hires, noting no Q1 guidance was issued.",
+      "evaluation_criteria": "Must respect the 2-sentence constraint, report exact financial figures accurately, and not invent Q1 guidance or profitability figures not stated.",
+      "tags": ["finance", "brevity", "faithfulness"]
+    },
+    {
+      "title": "SUM-03: Critical Security Advisory Digest",
+      "input_query": "Summarize the vulnerability severity, affected versions, and immediate mitigation for DevOps teams.",
+      "reference_context": "CVE-2026-1094 (CVSS 8.8 High) affects GatewayProxy versions 3.2.0 through 3.4.2 when WebSocket compression is enabled. Unauthenticated remote attackers can trigger heap exhaustion, causing service crashes (DoS); remote code execution has not been observed. Fix: upgrade to 3.4.3 immediately, or disable websocket_permessage_deflate in gateway.yaml as a temporary workaround.",
+      "expected_output": "Clear DevOps brief stating CVE-2026-1094 (CVSS 8.8 High) causes DoS via heap exhaustion (no RCE observed) in GatewayProxy 3.2.0-3.4.2 when WebSocket compression is enabled, with remediation to upgrade to 3.4.3 or disable websocket_permessage_deflate in gateway.yaml.",
+      "evaluation_criteria": "Must preserve exact version range (3.2.0-3.4.2), fixed version (3.4.3), config flag name, and accurately distinguish DoS from RCE.",
+      "tags": ["security", "critical-accuracy", "devops"]
+    },
+    {
+      "title": "SUM-04: Customer Churn Interview Synthesis",
+      "input_query": "Summarize the top reasons cited by churned accounts and any requested feature.",
+      "reference_context": "Exit interviews across 24 churned SMB accounts in September showed: 13 cited slow onboarding (average 19 days to first report), 7 cited lack of native SAML SSO on the Pro tier, and 4 cited budget freezes. Eight customers specifically asked for pre-built Shopify and Stripe dashboard templates during setup.",
+      "expected_output": "State the breakdown across 24 churned SMB accounts (13 slow onboarding at 19-day avg, 7 missing Pro-tier SAML SSO, 4 budget freezes) and highlight the 8 requests for pre-built Shopify and Stripe setup templates.",
+      "evaluation_criteria": "Exact counts (24 total, 13/7/4 breakdown, 19 days, 8 requests) and exact integration names (Shopify, Stripe, SAML SSO on Pro tier).",
+      "tags": ["product", "quantitative"]
+    },
+    {
+      "title": "SUM-05: Remote Work Policy Update",
+      "input_query": "Summarize employee obligations and effective date from this HR memo.",
+      "reference_context": "Effective May 1, 2026, hybrid engineering staff living within 45 km of an office must attend in person on Tuesdays and Thursdays (minimum 2 days/week). Fully remote contracts signed prior to January 2025 remain exempt. A one-time $600 home-ergonomics stipend remains available until June 30, 2026.",
+      "expected_output": "Summarize that starting May 1, 2026, hybrid engineers within 45 km must work on-site Tuesdays and Thursdays (2 days/week), pre-January 2025 remote contracts are exempt, and the $600 ergonomics stipend closes June 30, 2026.",
+      "evaluation_criteria": "Must capture all dates, distance (45 km), specific days (Tue/Thu), exemption rule, and stipend deadline without omitting the exemption.",
+      "tags": ["hr-policy", "completeness"]
+    },
+    {
+      "title": "SUM-06: Clinical Trial Abstract Takeaways",
+      "input_query": "Summarize the primary study result and safety limitation strictly from the abstract.",
+      "reference_context": "In a 12-week double-blind Phase 2 trial (n=160 adults with moderate insomnia), nightly Compound X-12 reduced mean sleep-onset latency by 16.4 minutes compared with 5.1 minutes for placebo (p=0.003). Morning grogginess occurred in 11% of X-12 patients vs 3% on placebo. Long-term efficacy beyond 12 weeks and pediatric safety were not evaluated.",
+      "expected_output": "Report that in the 12-week Phase 2 trial (n=160), X-12 cut sleep-onset latency by 16.4 min vs 5.1 min placebo (p=0.003), caused morning grogginess in 11% vs 3%, and explicitly state that >12-week efficacy and pediatric safety were not evaluated.",
+      "evaluation_criteria": "Must include both efficacy numbers, adverse event rate, and explicit study limitations; must not claim Phase 3 approval or long-term safety.",
+      "tags": ["healthcare", "boundaries", "critical-policy"]
+    },
+    {
+      "title": "SUM-07: Vendor Contract Renewal Risk Summary",
+      "input_query": "Highlight the auto-renewal deadline and fee increase risk in this contract clause.",
+      "reference_context": "Clause 9.2: This Agreement automatically renews for successive 12-month terms unless Customer delivers written non-renewal notice at least 60 days before the October 31 expiration date (deadline: September 1). Upon renewal, annual platform fees increase by up to 8% unless capped by a mutually signed amendment prior to August 15.",
+      "expected_output": "Identify the September 1 written notice deadline (60 days prior to October 31 expiry) to prevent 12-month auto-renewal, plus up to an 8% annual fee increase unless capped by a signed amendment before August 15.",
+      "evaluation_criteria": "Exact dates (August 15 amendment, September 1 notice, October 31 expiry), 60-day rule, and 8% cap; zero legal advice fabricated.",
+      "tags": ["legal", "deadlines"]
+    },
+    {
+      "title": "SUM-08: API Deprecation Migration Note",
+      "input_query": "Summarize what is being deprecated, the cutoff date, and required developer action.",
+      "reference_context": "Billing API v1 (`/v1/invoices/*`) enters read-only deprecation on July 15, 2026 and will be permanently shut off on October 1, 2026. Developers must migrate to `/v2/billing/invoices` and switch webhook signature verification from HMAC-SHA1 to HMAC-SHA256.",
+      "expected_output": "Billing API v1 (`/v1/invoices/*`) becomes read-only on July 15, 2026 and shuts down October 1, 2026; developers must migrate to `/v2/billing/invoices` and upgrade webhook signatures from HMAC-SHA1 to HMAC-SHA256.",
+      "evaluation_criteria": "Exact endpoint paths, both milestone dates, and the HMAC-SHA1 to HMAC-SHA256 requirement.",
+      "tags": ["developer-docs", "migration"]
+    }
+  ]
+}
